@@ -23,28 +23,30 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WoodlandMansionPieces.WoodlandMansionPiece.class)
-public abstract class WoodlandMansionGenerator$PieceMixin extends TemplateStructurePiece {
+public abstract class WoodlandPieces$WoodlandMansionPieceMixin extends TemplateStructurePiece {
 
-    public WoodlandMansionGenerator$PieceMixin(StructurePieceType structurePieceType, int i, StructureTemplateManager structureTemplateManager, Identifier identifier, String string, StructurePlaceSettings structurePlaceSettings, BlockPos blockPos) {
+    public WoodlandPieces$WoodlandMansionPieceMixin(StructurePieceType structurePieceType, int i, StructureTemplateManager structureTemplateManager, Identifier identifier, String string, StructurePlaceSettings structurePlaceSettings, BlockPos blockPos) {
         super(structurePieceType, i, structureTemplateManager, identifier, string, structurePlaceSettings, blockPos);
     }
 
     @Inject(at = @At("HEAD"), method = "handleDataMarker")
-    public void smp_atlas$handleBookshelfMetadata(String metadata, BlockPos pos, ServerLevelAccessor world, RandomSource random, BoundingBox boundingBox, CallbackInfo ci) {
-        if (metadata.startsWith("MapAtlasBookshelf")) {
+    public void smp_atlas$handleBookshelfMetadata(String markerId, BlockPos position, ServerLevelAccessor level, RandomSource random, BoundingBox boundingBox, CallbackInfo ci) {
+        if (markerId.startsWith("MapAtlasBookshelf")) {
             Rotation blockRotation = this.placeSettings.getRotation();
             BlockState blockState = Blocks.CHISELED_BOOKSHELF.defaultBlockState();
-            if ("MapAtlasBookshelfWest".equals(metadata)) {
-                blockState = blockState.setValue(HorizontalDirectionalBlock.FACING, blockRotation.rotate(Direction.WEST));
-            } else if ("MapAtlasBookshelfEast".equals(metadata)) {
-                blockState = blockState.setValue(HorizontalDirectionalBlock.FACING, blockRotation.rotate(Direction.EAST));
-            } else if ("MapAtlasBookshelfSouth".equals(metadata)) {
-                blockState = blockState.setValue(HorizontalDirectionalBlock.FACING, blockRotation.rotate(Direction.SOUTH));
-            } else if ("MapAtlasBookshelfNorth".equals(metadata)) {
-                blockState = blockState.setValue(HorizontalDirectionalBlock.FACING, blockRotation.rotate(Direction.NORTH));
-            }
+            blockState = switch (markerId) {
+                case "MapAtlasBookshelfWest" ->
+                        blockState.setValue(HorizontalDirectionalBlock.FACING, blockRotation.rotate(Direction.WEST));
+                case "MapAtlasBookshelfEast" ->
+                        blockState.setValue(HorizontalDirectionalBlock.FACING, blockRotation.rotate(Direction.EAST));
+                case "MapAtlasBookshelfSouth" ->
+                        blockState.setValue(HorizontalDirectionalBlock.FACING, blockRotation.rotate(Direction.SOUTH));
+                case "MapAtlasBookshelfNorth" ->
+                        blockState.setValue(HorizontalDirectionalBlock.FACING, blockRotation.rotate(Direction.NORTH));
+                default -> blockState;
+            };
 
-            ((IStructurePieceMixin)this).smp_atlas$addChiseledBookshelf(world, boundingBox, random, pos, BuiltInLootTables.WOODLAND_MANSION, blockState);
+            ((IStructurePieceMixin)this).smp_atlas$createChiseledBookshelf(level, boundingBox, random, position, BuiltInLootTables.WOODLAND_MANSION, blockState);
         }
     }
 }

@@ -11,7 +11,8 @@ import org.jetbrains.annotations.Nullable;
 
 public interface IStructurePieceMixin {
 
-    default boolean smp_atlas$addChiseledBookshelf(
+    default void smp_atlas$createChiseledBookshelf(
             ServerLevelAccessor world, BoundingBox boundingBox, RandomSource random, BlockPos pos, ResourceKey<LootTable> lootTable, @Nullable BlockState block
-    ) {return false;}
+    ) {
+    }
 }

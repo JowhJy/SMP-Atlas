@@ -35,7 +35,7 @@ public class StructurePieceMixin implements IStructurePieceMixin {
 
     @Unique
     @Override
-    public boolean smp_atlas$addChiseledBookshelf(
+    public void smp_atlas$createChiseledBookshelf(
             ServerLevelAccessor world, BoundingBox boundingBox, RandomSource random, BlockPos pos, ResourceKey<LootTable> lootTable, @Nullable BlockState block
     ) {
         if (boundingBox.isInside(pos) && !world.getBlockState(pos).is(Blocks.CHISELED_BOOKSHELF)) {
@@ -50,9 +50,6 @@ public class StructurePieceMixin implements IStructurePieceMixin {
                 inv.set(random.nextInt(6), new ItemStack(SMPAtlas.MAP_ATLAS));
                 ((IChiseledBookshelfBlockEntityMixin) blockEntity).smp_atlas$updateStateWithoutBeingAnnoyingAboutIt(block, (WorldGenLevel) world);
             }
-            return true;
-        } else {
-            return false;
         }
     }
 }

@@ -11,7 +11,7 @@
     "MapStateMixin",
     "StrongholdGeneratorLibraryMixin",
     "StructurePieceMixin",
-    "WoodlandMansionGenerator$PieceMixin"
+    "WoodlandPieces$WoodlandMansionPieceMixin"
   ],
   "injectors": {
     "defaultRequire": 1
