@@ -39,15 +39,9 @@ public class SMPAtlas implements ModInitializer {
         PolymerResourcePackUtils.addModAssets(MOD_ID);
 
         //empty map init
-        Path file;
-        try {
-            file = Path.of(SMPAtlas.class.getResource("/assets/smp_atlas/unknown.dat").toURI());
-        } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
-        }
         CompoundTag tag;
         try (
-            InputStream in = Files.newInputStream(file);
+            InputStream in = SMPAtlas.class.getResourceAsStream("/assets/smp_atlas/unknown.dat");
             PushbackInputStream inputStream = new PushbackInputStream(new FastBufferedInputStream(in), 2)
 
         ) {
